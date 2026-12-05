@@ -87,3 +87,4 @@ input[type=range]{flex:1;accent-color:#fff;height:28px}
 .tg[aria-pressed=true]{background:#fff;color:#1a1030}
 body:not(.on) .p,body.on .u{display:none}
 @media (prefers-reduced-motion:reduce){.bg i,#list li,.logo{animation:none}body,#full,#mini{transition:none}.logo{background-position:0 0}}
+
