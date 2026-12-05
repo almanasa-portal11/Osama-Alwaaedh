@@ -1,0 +1,5 @@
+[
+  {"cat":"quran","title":"اسم السورة","note":"تلاوة","src":"audio/quran/001.mp3"},
+  {"cat":"anasheed","title":"اسم النشيد","src":"audio/anasheed/001.mp3"},
+  {"cat":"poems","title":"اسم القصيدة","src":"audio/poems/001.mp3","lyrics":[{"t":0,"l":"السطر الأول"},{"t":8,"l":"السطر الثاني"}]}
+]
