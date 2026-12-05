@@ -1,4 +1,4 @@
-const C='waaedh-v1',S=['./','index.html','style.css','app.js','tracks.json','icon.svg','manifest.webmanifest'];
+const C='waaedh-v2',S=['./','index.html','style.css','app.js','tracks.json','icon.svg','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S))));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
