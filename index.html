@@ -3,53 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الواعظ</title>
+<title>الواعظ | قرآن وقصائد بصوت أسامة الواعظ</title>
+<meta name="description" content="استمع إلى القرآن والقصائد بصوت أسامة الواعظ في تجربة صوتية حيّة.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الواعظ"><meta property="og:description" content="قرآن وقصائد بصوت أسامة الواعظ">
+<meta property="og:url" content="https://almanasa-portal11.github.io/Osama-Alwaaedh/">
+<meta property="og:image" content="https://almanasa-portal11.github.io/Osama-Alwaaedh/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120a2e">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="الواعظ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-cat="poems">
 <div class="bg"><i></i><i></i><i></i></div>
 <div id="intro"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg><div>الواعظ</div></div>
+<div id="toast" role="status"></div>
+<div class="app">
 <main>
   <header>
+    <p id="hi"></p>
     <h1 class="logo">الواعظ</h1>
     <p class="tag">قرآن وقصائد بصوت أسامة الواعظ</p>
-    <input id="q" type="search" placeholder="ابحث عن مقطع أو شاعر…" aria-label="بحث">
+    <div class="sr"><input id="q" type="search" placeholder="ابحث عن مقطع أو شاعر…" aria-label="بحث"><button id="inst" hidden>تثبيت</button></div>
+    <button id="daily" class="off"><span class="dl">مقطع اليوم</span><b id="dt"></b><small id="dn"></small><span class="dp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
     <nav id="tabs" aria-label="الأقسام"></nav>
   </header>
-  <ul id="list"></ul>
+  <ul id="list"><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul>
 </main>
+
+<section id="full" aria-hidden="true">
+  <button id="close" aria-label="إغلاق المشغّل"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="stage" data-v="0"><canvas id="ring" width="720" height="720" aria-hidden="true"></canvas><div class="now"><span id="cat">الواعظ</span></div></div>
+  <div class="meta"><h2 id="title">اختر مقطعاً</h2><p id="sub">بصوت أسامة الواعظ</p></div>
+  <p id="lyric" aria-live="polite"></p>
+  <div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل"><span id="dur">0:00</span></div>
+  <div class="ctrl">
+    <button id="sh" class="rb sm" aria-pressed="false" aria-label="عشوائي"><svg viewBox="0 0 24 24" class="ln"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+    <button id="pv" class="rb" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+    <button id="pp" class="rb big" aria-label="تشغيل / إيقاف"><svg class="u" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="p" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <button id="nx" class="rb" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
+    <button id="rp" class="rb sm" aria-pressed="false" data-m="0" aria-label="تكرار"><svg viewBox="0 0 24 24" class="ln"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg></button>
+  </div>
+  <div class="ext">
+    <button id="fv" class="tg" aria-pressed="false"><svg viewBox="0 0 24 24" class="ln"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.2 8 3 4.8 6.3 4.8c2 0 3.6 1 5.7 3.1 2.1-2.1 3.7-3.1 5.7-3.1 3.3 0 5.1 3.2 3.7 6.4-1.9 4.7-9.4 9.3-9.4 9.3z"/></svg><span>أضف للمفضلة</span></button>
+    <button id="bk" class="tg">−١٥ ث</button><button id="fw" class="tg">+١٥ ث</button>
+    <button id="sd" class="tg">1×</button><button id="sl" class="tg">مؤقت</button>
+    <button id="vz" class="tg">الشكل: حلقة</button><button id="shr" class="tg">مشاركة</button>
+  </div>
+</section>
+</div>
 
 <div id="mini">
   <i id="mb"></i>
   <button id="open" class="mt"><b id="mt"></b><small id="ms"></small></button>
   <button id="mp" class="rb" aria-label="تشغيل / إيقاف"><svg class="u" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="p" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
 </div>
-
-<section id="full" aria-hidden="true">
-  <button id="close" aria-label="إغلاق المشغّل"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <div class="stage"><canvas id="ring" width="720" height="720" aria-hidden="true"></canvas><div class="now"><span id="cat"></span></div></div>
-  <div class="meta"><h2 id="title"></h2><p id="sub"></p></div>
-  <p id="lyric" aria-live="polite"></p>
-  <div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل"><span id="dur">0:00</span></div>
-  <div class="ctrl">
-    <button id="sh" class="tg" aria-pressed="false">عشوائي</button>
-    <button id="pv" class="rb" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
-    <button id="pp" class="rb big" aria-label="تشغيل / إيقاف"><svg class="u" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="p" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
-    <button id="nx" class="rb" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
-    <button id="rp" class="tg" aria-pressed="false">تكرار</button>
-  </div>
-  <div class="ext">
-    <button id="fv" class="tg" aria-pressed="false">♡ أضف للمفضلة</button>
-    <button id="sd" class="tg">1×</button>
-    <button id="sl" class="tg">مؤقت</button>
-    <button id="shr" class="tg">مشاركة</button>
-  </div>
-</section>
 <audio id="a" preload="metadata"></audio>
 <script src="app.js"></script>
 </body>
