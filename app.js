@@ -8,6 +8,15 @@ const mk=(tag,txt,fn)=>{const e=document.createElement(tag);e.textContent=txt;e.
 const view=()=>tracks.filter(t=>(tab==='all'||(tab==='fav'?favs.includes(t.src):t.cat===tab))&&(!q||(t.title+' '+(t.note||'')).includes(q)));
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)};
 
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const PAL=[['#7a1f2b','#d4af6a','#f1d9a0','#130d0c'],['#0f5f52','#d4af6a','#8fe3cf','#07151a'],['#1e3a8a','#aab8d6','#e2e8f5','#0a0f1f'],['#6b2150','#e8a0bf','#ffd3e3','#170c14'],['#9a4a12','#e9a35b','#ffd9a8','#170f08'],['#0e6370','#6fd3d9','#c5f4f2','#061519'],['#3b2f8f','#b6a6ff','#e1d9ff','#0e0b22'],['#4b5a1c','#d9cf8f','#f4efc9','#10130a']];
+/* لكل قصيدة بصمتها: لوحة ألوان ونجمة بعدد رؤوس خاص بها (أو حدّدها يدوياً في tracks.json بالحقل "pal") */
+const pal=t=>t.cat==='quran'?1:t.pal!=null?t.pal:hash(t.src)%8;
+const starOf=t=>({n:6+hash(t.title)%7});
+const star=n=>{let p='';for(let j=0;j<2*n;j++){const a=j/(2*n)*6.2832-1.5708,r=j%2?.55:1;p+=(24+Math.cos(a)*r*21).toFixed(1)+','+(24+Math.sin(a)*r*21).toFixed(1)+' '}return p};
+let sig={n:8};
+function theme(i){const p=PAL[i];['--c1','--c2','--c3','--base'].forEach((k,n)=>B.style.setProperty(k,p[n]));const m=$('meta[name=theme-color]');if(m)m.content=p[3]}
+
 /* التحية والمقدمة */
 const h=new Date().getHours();$('#hi').textContent=h<5?'ليلة هادئة':h<12?'صباح النور':h<17?'نهارك سعيد':h<21?'مساء الخير':'ليلة هادئة';
 let seen=false;try{seen=sessionStorage.getItem('s')}catch(e){}
@@ -16,7 +25,7 @@ else{try{sessionStorage.setItem('s',1)}catch(e){}setTimeout(()=>$('#intro').clas
 
 /* تحميل المقاطع: القسم الفارغ لا يظهر أبداً */
 fetch('tracks.json').then(r=>r.json()).then(d=>{
-  tracks=d.filter(t=>t.src);B.dataset.cat=(tracks[0]||{}).cat||'poems';
+  tracks=d.filter(t=>t.src);theme(0);
   if(tracks.length){dp=tracks[Math.floor(Date.now()/864e5)%tracks.length];$('#dt').textContent=dp.title;$('#dn').textContent=nm(dp);
     $('#daily').onclick=()=>{play(dp,tracks);openP(true)}}
   tabsInit();show();restore()
@@ -27,13 +36,13 @@ function tabsInit(){
   const cs=[...new Set(tracks.map(t=>t.cat))].filter(c=>CATS[c]),T=[['all','الكل'],...cs.map(c=>[c,CATS[c]])];
   if(favs.length)T.push(['fav','المفضلة']);
   const n=$('#tabs');n.innerHTML='';
-  T.forEach(([k,v])=>{const b=mk('button',v,()=>{tab=k;if(CATS[k])B.dataset.cat=k;tabsInit();show()});b.setAttribute('aria-selected',k===tab);n.append(b)})}
+  T.forEach(([k,v])=>{const b=mk('button',v,()=>{tab=k;if(CATS[k])theme(k==='quran'?1:0);tabsInit();show()});b.setAttribute('aria-selected',k===tab);n.append(b)})}
 function show(){
   const ul=$('#list');ul.innerHTML='';
   $('#daily').classList.toggle('off',!dp||!!q||tab!=='all');
   view().forEach((t,n)=>{
-    const li=document.createElement('li');li.className='in';li.dataset.src=t.src;li.style.setProperty('--d',Math.min(n,12)*45+'ms');
-    li.innerHTML='<button class="it"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="eq"><s></s><s></s><s></s></span></span><span class="tx"><b></b><small></small></span></button><button class="hb" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.2 8 3 4.8 6.3 4.8c2 0 3.6 1 5.7 3.1 2.1-2.1 3.7-3.1 5.7-3.1 3.3 0 5.1 3.2 3.7 6.4-1.9 4.7-9.4 9.3-9.4 9.3z"/></svg></button>';
+    const li=document.createElement('li');li.className='in';li.dataset.src=t.src;li.style.setProperty('--d',Math.min(n,12)*45+'ms');const P=PAL[pal(t)];li.style.setProperty('--p',P[1]);
+    li.innerHTML='<button class="it"><span class="ic"><svg class="st" viewBox="0 0 48 48"><polygon points="'+star(starOf(t).n)+'"/></svg><svg class="pl" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="eq"><s></s><s></s><s></s></span></span><span class="tx"><b></b><small></small></span></button><button class="hb" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.2 8 3 4.8 6.3 4.8c2 0 3.6 1 5.7 3.1 2.1-2.1 3.7-3.1 5.7-3.1 3.3 0 5.1 3.2 3.7 6.4-1.9 4.7-9.4 9.3-9.4 9.3z"/></svg></button>';
     li.querySelector('b').textContent=t.title;li.querySelector('small').textContent=nm(t);
     li.querySelector('.hb').onclick=()=>fav(t);
     li.querySelector('.it').onclick=()=>{play(t,view());openP(true)};
@@ -45,13 +54,13 @@ $('#q').oninput=e=>{q=e.target.value.trim();show()};
 /* التشغيل. على آيباد/آيفون نترك الصوت خارج Web Audio كي يستمر والشاشة مقفلة */
 function audio(){if(tried||IOS)return;tried=1;try{ctx=new(window.AudioContext||webkitAudioContext)();const s=ctx.createMediaElementSource(a);an=ctx.createAnalyser();an.fftSize=256;s.connect(an);an.connect(ctx.destination);data=new Uint8Array(an.frequencyBinCount)}catch(e){an=null}}
 function ui(){
-  const t=cur();if(!t)return;
+  const t=cur();if(!t)return;sig=starOf(t);
   $('#title').textContent=t.title;$('#sub').textContent=t.note||'بصوت أسامة الواعظ';$('#cat').textContent=CATS[t.cat]||'';$('#lyric').textContent='';
   $('#mt').textContent=t.title;$('#ms').textContent=nm(t);$('#mini').classList.add('show');
   const fv=favs.includes(t.src);$('#fv span').textContent=fv?'في المفضلة':'أضف للمفضلة';$('#fv').setAttribute('aria-pressed',fv);
   if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'أسامة الواعظ',album:CATS[t.cat]||'الواعظ',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
   mark()}
-function load(t,list,at){if(list)queue=list.slice();i=queue.indexOf(t);if(CATS[t.cat])B.dataset.cat=t.cat;rs=at||0;a.src=t.src;a.playbackRate=sp;ui()}
+function load(t,list,at){if(list)queue=list.slice();i=queue.indexOf(t);theme(pal(t));rs=at||0;a.src=t.src;a.playbackRate=sp;ui()}
 function play(t,list){load(t,list);audio();ctx&&ctx.resume();a.play().catch(()=>{})}
 function pp(){if(i<0)return;if(a.paused){audio();ctx&&ctx.resume();a.play().catch(()=>{})}else a.pause()}
 function next(auto){
@@ -122,6 +131,8 @@ function draw(t){
   x.clearRect(0,0,W,W);
   x.globalAlpha=.16+bass*.3;x.fillStyle=c2;x.beginPath();x.arc(C,C,R*(.93+bass*.14),0,6.283);x.fill();
   x.globalAlpha=.4;x.strokeStyle=c2;x.lineWidth=2;x.setLineDash([2,16]);x.lineDashOffset=-t/50;x.beginPath();x.arc(C,C,R*1.72,0,6.283);x.stroke();x.setLineDash([]);
+  x.globalAlpha=.3+bass*.3;x.strokeStyle=c3;x.lineWidth=1.6;x.beginPath();
+  for(let q=0;q<=sig.n*2;q++){const aa=q/(sig.n*2)*6.283+t/9000,rr=q%2?R*1.3:R*1.62,px=C+Math.cos(aa)*rr,py=C+Math.sin(aa)*rr;q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
   const g=x.createLinearGradient(0,0,W,W);g.addColorStop(0,c2);g.addColorStop(1,c3);
   x.strokeStyle=g;x.lineCap='round';x.shadowColor=c2;x.shadowBlur=18;
   if(vz===0){x.globalAlpha=1;x.lineWidth=7;
