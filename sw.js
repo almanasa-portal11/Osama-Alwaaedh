@@ -1,8 +1,19 @@
-const C='waaedh-v4',S=['./','index.html','style.css','app.js','tracks.json','icon.svg','icon-192.png','icon-512.png','manifest.webmanifest'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(S)))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
+const C='waaedh-v5',S=['./','index.html','style.css','app.js','tracks.json','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','osama.jpg','osama-sm.jpg'];
+self.addEventListener('install',e=>{
+  self.skipWaiting();
+  /* نخزّن كل ملف على حدة: غياب ملف واحد لا يعطّل التثبيت كله */
+  e.waitUntil(caches.open(C).then(c=>Promise.all(S.map(u=>c.add(u).catch(()=>{})))));
+});
+self.addEventListener('activate',e=>e.waitUntil(
+  caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())
+));
 self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.pathname.endsWith('.mp3')||e.request.headers.has('range'))return;
-  e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request)));
+  const r=e.request,u=new URL(r.url);
+  if(r.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('.mp3')||r.headers.has('range'))return;
+  e.respondWith(
+    fetch(r).then(res=>{
+      if(res.ok){const k=res.clone();caches.open(C).then(c=>c.put(r,k))}
+      return res;
+    }).catch(()=>caches.match(r).then(m=>m||caches.match('./')))
+  );
 });
