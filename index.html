@@ -3,33 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الواعظ | قرآن وقصائد بصوت أسامة الواعظ</title>
+<title>أسامة الواعظ | قصائد وتلاوات</title>
 <meta name="description" content="استمع إلى القرآن والقصائد بصوت أسامة الواعظ في تجربة صوتية حيّة.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الواعظ"><meta property="og:description" content="قرآن وقصائد بصوت أسامة الواعظ">
+<meta property="og:title" content="أسامة الواعظ"><meta property="og:description" content="قصائد وتلاوات بصوت أسامة الواعظ">
 <meta property="og:url" content="https://almanasa-portal11.github.io/Osama-Alwaaedh/">
 <meta property="og:image" content="https://almanasa-portal11.github.io/Osama-Alwaaedh/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#120a2e">
+<meta name="theme-color" content="#130d0c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="الواعظ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Amiri:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-cat="poems">
 <div class="bg"><i></i><i></i><i></i></div>
-<div id="intro"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg><div>الواعظ</div></div>
+<div id="intro"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg><img src="osama-sm.jpg" alt=""><div>أسامة الواعظ</div></div>
 <div id="toast" role="status"></div>
 <div class="app">
 <main>
   <header>
-    <p id="hi"></p>
-    <h1 class="logo">الواعظ</h1>
-    <p class="tag">قرآن وقصائد بصوت أسامة الواعظ</p>
+    <div class="hero">
+      <div class="pt"><img src="osama.jpg" alt="أسامة الواعظ" width="640" height="800" fetchpriority="high"></div>
+      <div class="ht"><p id="hi"></p><h1 class="logo">أسامة الواعظ</h1><p class="tag">قصائد وتلاوات بصوته</p>
+        <a class="yt" href="https://youtube.com/@osama.alwaaedh" target="_blank" rel="noopener">قناته على يوتيوب</a></div>
+    </div>
     <div class="sr"><input id="q" type="search" placeholder="ابحث عن مقطع أو شاعر…" aria-label="بحث"><button id="inst" hidden>تثبيت</button></div>
     <button id="daily" class="off"><span class="dl">مقطع اليوم</span><b id="dt"></b><small id="dn"></small><span class="dp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
     <nav id="tabs" aria-label="الأقسام"></nav>
@@ -39,8 +41,8 @@
 
 <section id="full" aria-hidden="true">
   <button id="close" aria-label="إغلاق المشغّل"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <div class="stage" data-v="0"><canvas id="ring" width="720" height="720" aria-hidden="true"></canvas><div class="now"><span id="cat">الواعظ</span></div></div>
-  <div class="meta"><h2 id="title">اختر مقطعاً</h2><p id="sub">بصوت أسامة الواعظ</p></div>
+  <div class="stage" data-v="0"><canvas id="ring" width="720" height="720" aria-hidden="true"></canvas><div class="now"><img id="av" src="osama-sm.jpg" alt="أسامة الواعظ"></div></div>
+  <div class="meta"><span id="cat" class="pill">الواعظ</span><h2 id="title">اختر مقطعاً</h2><p id="sub">بصوت أسامة الواعظ</p></div>
   <p id="lyric" aria-live="polite"></p>
   <div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل"><span id="dur">0:00</span></div>
   <div class="ctrl">
@@ -61,7 +63,7 @@
 
 <div id="mini">
   <i id="mb"></i>
-  <button id="open" class="mt"><b id="mt"></b><small id="ms"></small></button>
+  <img class="mi" src="osama-sm.jpg" alt=""><button id="open" class="mt"><b id="mt"></b><small id="ms"></small></button>
   <button id="mp" class="rb" aria-label="تشغيل / إيقاف"><svg class="u" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="p" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
 </div>
 <audio id="a" preload="metadata"></audio>
